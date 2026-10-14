@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f5" />
+    <meta name="description" content="一个清晰、轻量的项目管理与任务跟踪工作台。" />
+    <title>轨道 · 项目与任务工作台</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='12' cy='27' r='6' fill='%23ee684d'/%3E%3Ccircle cx='26' cy='13' r='8' fill='%23ee684d'/%3E%3Ccircle cx='33' cy='35' r='7' fill='%23ee684d'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./remote.css?build=9e6c8bfe8796" />
+    <link rel="stylesheet" href="./planning.css?layout=671bab3c6b33" />
+    <script src="./planning.js" defer></script>
+    <script src="./remote.js?build=4bcd69679826" defer></script>
+  </head>
+  <body>
+    <main id="authScreen" class="auth-screen"><div class="auth-panel"><div class="auth-brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><strong>轨道</strong></div><div class="auth-eyebrow">PROJECT DESK</div><h1 id="authTitle">欢迎回到工作台</h1><p id="authSubtitle">登录后查看所属产品线的项目、任务与产品规划。</p><form id="authForm"><label>账号<input name="username" autocomplete="username" required placeholder="管理员分配的账号" /></label><label>密码<input name="password" type="password" autocomplete="current-password" required placeholder="请输入密码" /></label><button class="button button-primary" type="submit">登录工作台</button></form><form id="passwordForm" hidden><label>当前密码<input name="currentPassword" type="password" autocomplete="current-password" required /></label><label>新密码<input name="newPassword" type="password" autocomplete="new-password" minlength="12" required /></label><label>确认新密码<input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" required /></label><button class="button button-primary" type="submit">更新密码并继续</button></form><p id="authError" class="auth-error" role="alert" hidden></p><p class="auth-help">首次登录请使用管理员提供的初始密码。为了安全，登录后需要设置自己的密码。</p></div></main>
+    <div id="workspace" class="app-shell" hidden>
+      <aside class="sidebar" aria-label="项目导航">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><div><strong>轨道</strong><small>PROJECT DESK</small></div></div>
+        <div class="workspace-label">工作空间 <span class="workspace-dot"></span></div>
+        <label class="line-picker-label" for="lineSelect">产品线</label><select id="lineSelect" class="line-picker" aria-label="选择产品线"></select>
+        <button id="overviewNav" class="nav-overview active" type="button"><span class="nav-icon">▦</span> 总览 <span id="allCount" class="nav-count">0</span></button>
+        <div class="sidebar-heading"><span>项目</span><button id="addProjectSidebar" class="icon-button subtle" type="button" aria-label="新建项目" title="新建项目">＋</button></div>
+        <nav id="projectNav" class="project-nav" aria-label="项目列表"></nav>
+        <div class="sidebar-bottom">
+          <div class="storage-card"><span class="storage-icon">↳</span><div><strong id="currentUserName">已登录</strong><small id="currentUserRole">团队成员</small></div></div>
+          <button id="adminButton" class="sidebar-link" type="button" hidden>管理产品线与成员 <span>↗</span></button>
+          <button id="logoutButton" class="sidebar-link" type="button">退出登录 <span>↗</span></button>
+          <button id="importButton" class="sidebar-link" type="button" hidden>导入数据 <span>↗</span></button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden />
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <button id="mobileMenu" class="icon-button mobile-menu" type="button" aria-label="打开项目导航">☰</button>
+          <div class="breadcrumb"><span>工作空间</span><span class="crumb-chevron">›</span><strong id="breadcrumbCurrent">总览</strong></div>
+          <div class="topbar-actions"><span id="todayLabel" class="today-label"></span><span class="topbar-divider"></span><button id="exportButton" class="button button-quiet" type="button"><span aria-hidden="true">↥</span> 导出数据</button><button id="newTaskTop" class="button button-primary" type="button"><span aria-hidden="true">＋</span> 新建任务</button></div>
+        </header>
+
+        <main class="content">
+          <nav class="planning-nav" aria-label="工作视图"><button type="button" data-planning-view="roadmap">产品路线图</button><button type="button" data-planning-view="requirements">需求管理</button><button type="button" data-planning-view="tasks" class="active" aria-current="page">任务管理</button><button type="button" data-planning-view="bugs">BUG 管理</button><button type="button" data-planning-view="releases">发布管理</button></nav>
+          <section id="planningView" class="planning-view" aria-live="polite" hidden><div class="planning-header"><div><div class="eyebrow" id="planningEyebrow">PRODUCT PLANNING</div><h1 id="planningTitle">产品路线图</h1><p id="planningSubtitle"></p></div><button id="planningCreate" class="button button-primary" type="button">＋ 新建目标</button></div><div id="planningFilters" class="planning-filters"></div><div id="planningContent"></div></section>
+          <div id="demoNotice" class="demo-notice" hidden><span class="demo-badge">示例工作区</span><span>这里是可编辑的演示数据。创建自己的项目，或导入已有备份开始使用。</span><button id="clearDemoButton" type="button">清空示例数据</button></div>
+          <section class="page-intro" aria-labelledby="pageTitle"><div><div id="pageEyebrow" class="eyebrow">工作总览 / OVERVIEW</div><h1 id="pageTitle">把事情推进到下一步<span class="heading-period">.</span></h1><p id="pageSubtitle">一个地方看清项目进度、优先级和接下来的工作。</p></div><button id="editProjectButton" class="button button-outline" type="button" hidden>编辑项目</button></section>
+
+          <section id="metrics" class="metrics" aria-label="任务概况"></section>
+
+          <section class="work-section" aria-labelledby="sectionTitle">
+            <div class="section-top"><div><div class="section-kicker">WORK QUEUE</div><h2 id="sectionTitle">任务列表 <span id="visibleCount" class="section-count">0</span></h2></div><div class="view-switch" role="group" aria-label="视图切换"><button id="listViewButton" class="active" type="button" aria-pressed="true">☷ <span>列表</span></button><button id="boardViewButton" type="button" aria-pressed="false">▥ <span>看板</span></button></div></div>
+            <div class="toolbar"><div id="statusFilters" class="status-filters" role="group" aria-label="按状态筛选"></div><div class="toolbar-right"><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜索任务…" aria-label="搜索任务" /></label><select id="sortSelect" aria-label="任务排序"><option value="due">截止日期</option><option value="updated">最近更新</option><option value="priority">优先级</option></select></div></div>
+            <div id="taskContent"></div>
+          </section>
+        </main>
+
+        <aside id="inspector" class="inspector" aria-label="任务详情"></aside>
+      </div>
+    </div>
+
+    <div id="sidebarScrim" class="scrim sidebar-scrim" hidden></div>
+    <div id="inspectorScrim" class="scrim inspector-scrim" hidden></div>
+    <dialog id="editorDialog" class="editor-dialog" aria-labelledby="dialogTitle"><form id="editorForm"><div class="dialog-top"><div><div id="dialogEyebrow" class="section-kicker">NEW ITEM</div><h2 id="dialogTitle">新建任务</h2></div><button id="closeDialog" class="icon-button" type="button" aria-label="关闭">×</button></div><div id="formFields" class="form-fields"></div><div class="dialog-actions"><button id="deleteItem" class="button button-danger" type="button" hidden>删除</button><span class="dialog-spacer"></span><button id="cancelDialog" class="button button-outline" type="button">取消</button><button class="button button-primary" type="submit">保存</button></div></form></dialog>
+    <dialog id="planningDialog" class="editor-dialog planning-dialog" aria-labelledby="planningDialogTitle"><form id="planningForm"><div class="dialog-top"><div><div class="section-kicker" id="planningDialogEyebrow">PRODUCT PLANNING</div><h2 id="planningDialogTitle">新建目标</h2></div><button class="icon-button" type="button" data-planning-close aria-label="关闭">×</button></div><div id="planningFormFields" class="form-fields"></div><p id="planningFormError" class="planning-form-error" role="alert" hidden></p><div class="dialog-actions"><button id="planningArchive" class="button button-danger" type="button" hidden>归档</button><span class="dialog-spacer"></span><button class="button button-outline" type="button" data-planning-close>取消</button><button id="planningSave" class="button button-primary" type="submit">保存</button></div></form></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# 本机日志、平台依赖缓存和验证产物不进入版本控制。
+.local-runtime/
+**/.DS_Store
+**/node_modules/
+api/.wrangler/
+api/.next/
+api/dist/
+api/*.tsbuildinfo
+.env
+.env.*
+!.env.example

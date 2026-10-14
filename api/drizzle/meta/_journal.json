@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1791793544611,
+      "tag": "0000_narrow_living_lightning",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1791803902982,
+      "tag": "0001_cynical_living_tribunal",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791805164572,
+      "tag": "0002_fantastic_azazel",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1791806828780,
+      "tag": "0003_dark_orphan",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1791941763903,
+      "tag": "0004_square_the_spike",
+      "breakpoints": true
+    }
+  ]
+}

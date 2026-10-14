@@ -1,0 +1,50 @@
+name: orbit-local
+
+x-api: &api
+  image: orbit-api:local
+  build:
+    context: .
+    dockerfile: docker/api.Dockerfile
+  volumes:
+    - orbit-data:/app/.wrangler/state
+
+services:
+  migrate:
+    <<: *api
+    restart: "no"
+    command: ["node", "--import", "./scripts/sites-env.mjs", "./node_modules/wrangler/bin/wrangler.js", "d1", "migrations", "apply", "DB", "--local", "--config", "dist/server/wrangler.json", "--persist-to", ".wrangler/state"]
+
+  api:
+    <<: *api
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:5173:5173"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/api/v1?view=setup').then(async r=>{if(!r.ok||typeof (await r.json()).initialized!=='boolean')process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+
+  frontend:
+    image: orbit-frontend:local
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4173:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  orbit-data:

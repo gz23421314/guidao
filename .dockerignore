@@ -1,0 +1,11 @@
+**/node_modules
+api/dist
+**/.wrangler
+**/.sites-runtime
+**/.vinext
+**/.next
+**/.git
+**/.env*
+**/*.tsbuildinfo
+**/.DS_Store
+.local-runtime

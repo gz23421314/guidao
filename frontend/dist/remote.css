@@ -1,0 +1,137 @@
+[hidden] { display: none !important; }
+.auth-screen { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: #f6f7f5; color: #26342b; }
+.auth-panel { width: min(100%, 430px); padding: 42px; border: 1px solid #e0e5df; border-radius: 22px; background: #fff; box-shadow: 0 24px 64px #26342b0d; }
+.auth-brand { display: flex; align-items: center; gap: 11px; font-size: 24px; letter-spacing: -.04em; }
+.auth-brand .brand-mark { flex: 0 0 auto; }
+.auth-eyebrow { margin-top: 28px; color: #dc7356; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.auth-panel h1 { margin: 8px 0 8px; font-size: 28px; line-height: 1.2; letter-spacing: -.04em; }
+.auth-panel > p { color: #69766d; font-size: 13px; line-height: 1.7; }
+#authForm, #passwordForm { display: grid; gap: 17px; margin-top: 27px; }
+#authForm label, #passwordForm label { display: grid; gap: 7px; color: #4c5b51; font-size: 12px; font-weight: 700; }
+#authForm input, #passwordForm input { width: 100%; height: 44px; padding: 0 13px; border: 1px solid #dce3dc; border-radius: 10px; background: #fff; color: #26342b; font: inherit; font-size: 14px; outline: none; }
+#authForm input:focus, #passwordForm input:focus { border-color: #e98468; box-shadow: 0 0 0 3px #e9846826; }
+#authForm .button, #passwordForm .button { min-height: 44px; margin-top: 5px; }
+.auth-panel .auth-error { color: #b83d3d; }
+.auth-help { margin-top: 26px; }
+.line-picker-label { display: block; margin: 20px 20px 7px; color: #9daaa0; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.line-picker { display: block; width: calc(100% - 40px); min-height: 39px; margin: 0 20px 17px; padding: 0 11px; border: 1px solid #3e4c42; border-radius: 8px; background: #2b3930; color: #fff; font: inherit; font-size: 12px; }
+.line-picker:focus-visible { outline: 2px solid #e98468; outline-offset: 2px; }
+.sidebar-link[hidden] { display: none !important; }
+.admin-dialog { width: min(92vw, 780px); max-height: min(88vh, 850px); border: 1px solid #dce3dc; border-radius: 18px; padding: 0; color: #27362c; background: #fff; box-shadow: 0 28px 80px #1f302647; }
+.admin-dialog::backdrop { background: #1723198c; }
+.admin-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 26px 30px 18px; border-bottom: 1px solid #e9eee9; }
+.admin-head h2 { margin: 5px 0 0; font-size: 22px; }
+.admin-body { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 24px 30px 30px; }
+.admin-panel { min-width: 0; }
+.admin-panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.admin-panel h3 { margin: 0; font-size: 15px; }
+.admin-list { display: grid; gap: 7px; max-height: 45vh; overflow: auto; }
+.admin-item { width: 100%; display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 11px 12px; border: 1px solid #e4e9e4; border-radius: 9px; background: #fbfcfa; text-align: left; color: #2a392e; cursor: pointer; }
+.admin-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-item small { color: #89948a; white-space: nowrap; }
+.admin-empty { color: #849087; font-size: 13px; line-height: 1.6; }
+.field-hint { margin: 0; font-size: 12px; line-height: 1.5; color: #7d887e; }
+.checkbox-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.checkbox-list label { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.checkbox-list input { width: 16px; height: 16px; }
+.mobile-menu { z-index: 2; }
+.main-area:not(.detail-open) { grid-template-columns: minmax(0, 1fr); }
+.main-area:not(.detail-open) .content { width: 100%; max-width: 1500px; margin: 0 auto; }
+.inspector-close { display: grid; }
+.task-parent-note { margin: 0; padding: 10px 12px; border: 1px solid #e5ebe3; border-radius: 7px; background: #f7f9f6; color: #647469; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.parent-task-link { display: block; max-width: 100%; margin-top: 22px; padding: 0; background: none; color: #738b79; font-size: 11px; text-align: left; line-height: 1.5; overflow-wrap: anywhere; }
+.parent-task-link:hover { color: var(--accent); }
+.task-link-label { max-width: 62%; overflow-wrap: anywhere; }
+.subtask-section { margin-top: 23px; padding-top: 20px; border-top: 1px solid var(--line); }
+.subtask-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; font-size: 11px; color: #435449; }
+.subtask-head span { color: #91a095; font-size: 10px; }
+.subtask-list { display: grid; gap: 1px; margin-top: 11px; border: 1px solid #e7ece6; border-radius: 8px; overflow: hidden; }
+.subtask-row { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 38px; padding: 8px 10px; background: #fbfcfa; text-align: left; color: #526257; font-size: 11px; }
+.subtask-row + .subtask-row { border-top: 1px solid #e7ece6; }
+.subtask-row:hover { background: #f3f7f2; }
+.subtask-row > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.subtask-row small { flex: none; color: #93a096; font-size: 10px; }
+.subtask-indicator { color: #aeb9ad; font-size: 15px; }
+.subtask-indicator.done { color: #628c6e; }
+.subtask-empty { margin-top: 11px; color: #93a096; font-size: 10px; line-height: 1.6; }
+.subtask-add { width: 100%; margin-top: 12px; }
+@media (max-width: 720px) { .auth-panel { padding: 30px 24px; } .admin-body { grid-template-columns: 1fr; padding: 20px; } .admin-head { padding: 20px; } .admin-list { max-height: 24vh; } }
+
+/* 团队管理沿用主页面结构；编辑区与列表同屏，窄屏按阅读顺序自然排列。 */
+body.admin-mode .main-area { grid-template-columns: minmax(0, 1fr); }
+body.admin-mode .planning-nav, body.admin-mode #planningView, body.admin-mode .page-intro, body.admin-mode .metrics, body.admin-mode .work-section, body.admin-mode .inspector, body.admin-mode #newTaskTop, body.admin-mode #exportButton { display: none !important; }
+.sidebar-link.active { color: var(--accent); font-weight: 700; }
+.sidebar .project-nav { min-height: 0; overflow-y: auto; }
+.sidebar .sidebar-bottom { flex-shrink: 0; }
+.admin-view h1 { scroll-margin-top: 100px; }
+.admin-view .admin-head { padding: 0 0 24px; align-items: center; }
+.admin-head h1 { margin: 8px 0 10px; font-size: 30px; letter-spacing: -.045em; }
+.admin-head p { color: #87948a; font-size: 12px; line-height: 1.6; }
+.admin-tabs { display: flex; gap: 24px; margin: 22px 0 24px; border-bottom: 1px solid var(--line); }
+.admin-tabs button { padding: 0 2px 13px; background: transparent; color: #87938b; border-bottom: 2px solid transparent; font-size: 13px; font-weight: 700; }
+.admin-tabs button.active { color: #273a2d; border-color: var(--accent); }
+.admin-tabs span { margin-left: 5px; color: #9ba69d; font-size: 11px; }
+.admin-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+.admin-layout.editing { grid-template-columns: minmax(0, 1fr) minmax(320px, 390px); }
+.admin-view .admin-panel-head { margin-bottom: 16px; }
+.admin-panel-head h2, .admin-editor h2 { font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+.admin-view .admin-list { display: block; max-height: none; overflow: visible; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.admin-view .admin-item { padding: 16px; border: 0; border-radius: 0; background: transparent; gap: 18px; }
+.admin-view .admin-item + .admin-item { border-top: 1px solid var(--line); }
+.admin-view .admin-item:hover { background: #f7f9f5; }
+.admin-record { flex: 1; min-width: 0; text-align: left; }
+.admin-record strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.admin-view .admin-record small { display: block; margin-top: 5px; white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 1.5; }
+.member-record { padding: 0; background: transparent; color: inherit; }
+.admin-record-meta, .admin-edit-label { flex: none; color: #87948a; font-size: 11px; }
+.admin-view .admin-empty { padding: 24px; }
+.admin-editor { min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.admin-editor .form-fields { margin-top: 20px; }
+.admin-editor .field input, .admin-editor .field select { min-height: 40px; }
+.admin-editor .checkbox-list { grid-template-columns: 1fr; max-height: 240px; overflow: auto; padding: 3px; }
+.admin-editor .checkbox-list label { align-items: flex-start; overflow-wrap: anywhere; line-height: 1.5; }
+.admin-editor .checkbox-list input, .admin-reset-confirm input { flex: none; min-height: 0; width: 16px; height: 16px; margin: 2px 0 0; }
+.admin-reset-confirm { flex-direction: row; align-items: flex-start; font-size: 12px; color: #627066; line-height: 1.7; }
+.admin-editor .auth-error { margin-top: 16px; color: #b44e3f; font-size: 12px; line-height: 1.6; }
+@media (max-width: 1050px) { .admin-layout.editing { grid-template-columns: minmax(0, 1fr); } .admin-layout.editing .admin-editor { grid-row: 1; } }
+@media (max-width: 600px) {
+  .admin-view .admin-head { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .admin-head h1 { font-size: 26px; }
+  .admin-view .admin-item { padding: 14px; gap: 10px; flex-wrap: wrap; }
+  .admin-record-meta { width: 100%; order: 3; }
+  .admin-edit-label { display: none; }
+  .admin-editor { padding: 18px; }
+}
+
+/* 发布管理以页面表单录入，长任务清单在表单内滚动，发布历史保持易读。 */
+.release-toolbar { display: flex; justify-content: space-between; align-items: center; margin: 24px 0 14px; color: #536257; font-size: 12px; font-weight: 700; }
+.release-editor { margin: 0 0 22px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.release-editor-head, .release-card-head { display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+.release-editor-head h2 { margin: 5px 0 0; font-size: 18px; }
+.release-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.release-fields label { display: grid; gap: 7px; color: #536257; font-size: 12px; font-weight: 700; }
+.release-fields input, .release-fields select, .release-fields textarea { width: 100%; min-height: 40px; padding: 9px 11px; border: 1px solid #dce3dc; border-radius: 8px; background: #fbfcfa; color: #26342b; font: inherit; font-size: 13px; }
+.release-fields textarea { min-height: 92px; resize: vertical; }
+.release-notes-field { grid-column: 1 / -1; }
+.release-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.release-selection fieldset { min-width: 0; margin: 0; padding: 12px; border: 1px solid #e2e9e1; border-radius: 9px; }
+.release-selection legend { padding: 0 5px; color: #536257; font-size: 12px; font-weight: 700; }
+.release-selection legend span { margin-left: 5px; color: #92a096; font-weight: 500; }
+.release-checks { display: grid; gap: 2px; max-height: 230px; overflow: auto; }
+.release-checks label { display: flex; align-items: center; gap: 9px; min-height: 34px; padding: 6px 4px; color: #536257; font-size: 12px; cursor: pointer; }
+.release-checks input { flex: none; width: 15px; height: 15px; accent-color: var(--accent); }
+.release-checks label span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.release-checks label small { flex: none; color: #929e94; font-size: 10px; }
+.release-muted { color: #929e94; font-size: 11px; }
+.release-actions { display: flex; justify-content: flex-end; margin-top: 16px; }
+.release-list { display: grid; gap: 12px; }
+.release-card { padding: 18px 20px; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+.release-version { color: #273a2d; font-size: 16px; font-weight: 750; }
+.release-line { margin-left: 10px; color: #819087; font-size: 11px; }
+.release-card time { color: #829087; font-size: 11px; }
+.release-notes { margin: 12px 0; color: #56645a; font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.release-links { display: grid; gap: 7px; padding-top: 10px; border-top: 1px solid #edf0ec; }
+.release-links div { display: flex; gap: 10px; color: #7b887e; font-size: 11px; line-height: 1.6; }
+.release-links strong { flex: none; color: #536257; }
+.release-links span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .release-fields, .release-selection { grid-template-columns: 1fr; } .release-editor { padding: 16px; } .release-card { padding: 15px; } .release-links div { display: grid; gap: 2px; } }
