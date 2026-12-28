@@ -7,6 +7,9 @@ COPY module/project/view/managemembers.html.php /var/www/zentaopms/module/projec
 COPY module/project/view/team.html.php /var/www/zentaopms/module/project/view/team.html.php
 COPY module/execution/lang/zh-cn.php /var/www/zentaopms/module/execution/lang/zh-cn.php
 
+# 替换logo图片（禅道logo → 轨道logo）
+COPY assets/zt-logo.png /var/www/zentaopms/www/theme/default/images/main/zt-logo.png
+
 # 删除安装和升级入口（安全要求）
 RUN rm -f /var/www/zentaopms/www/install.php /var/www/zentaopms/www/upgrade.php
 
