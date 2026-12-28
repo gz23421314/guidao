@@ -12,13 +12,13 @@ include '../../common/view/header.lite.html.php';
 if(empty($config->notMd5Pwd))js::import($jsRoot . 'md5.js');
 ?>
 <style>
-#logo-box { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#logo-box { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
 #logo-box .brand-mark { width: 56px; height: 56px; position: relative; display: block; margin: 0 0 14px; }
 #logo-box .brand-mark span { position: absolute; display: block; border-radius: 50%; background: #ee684d; }
 #logo-box .brand-mark span:nth-child(1) { width: 18px; height: 18px; left: 2px; top: 18px; }
 #logo-box .brand-mark span:nth-child(2) { width: 26px; height: 26px; left: 20px; top: 0; }
 #logo-box .brand-mark span:nth-child(3) { width: 22px; height: 22px; left: 30px; top: 32px; }
-#logo-box img { width: 100px; height: auto; margin: 0 auto; display: block; }
+#logo-box img { width: 100px; height: auto; margin: 0 !important; display: block; }
 </style>
 <main id="main" class="fade no-padding">
   <div class="container" id="login">
