@@ -17,11 +17,13 @@ services:
   api:
     <<: *api
     restart: unless-stopped
+    environment:
+      - WORKBENCH_ORIGIN=http://47.106.104.209:8090
     depends_on:
       migrate:
         condition: service_completed_successfully
     ports:
-      - "127.0.0.1:5173:5173"
+      - "0.0.0.0:8091:5173"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5173/api/v1?view=setup').then(async r=>{if(!r.ok||typeof (await r.json()).initialized!=='boolean')process.exit(1)}).catch(()=>process.exit(1))"]
       interval: 10s
@@ -39,7 +41,7 @@ services:
       api:
         condition: service_healthy
     ports:
-      - "127.0.0.1:4173:8080"
+      - "0.0.0.0:8090:8080"
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
       interval: 10s

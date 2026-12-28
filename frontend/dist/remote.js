@@ -1,7 +1,9 @@
 // 共享数据由服务端保存；浏览器只持有当前会话中的界面状态。
-const API_URL = ['127.0.0.1', 'localhost'].includes(location.hostname)
-  ? 'http://127.0.0.1:5173/api/v1'
-  : 'https://project-workbench-api-20261012.xixuebin.chatgpt.site/api/v1';
+const API_URL = location.hostname === '47.106.104.209'
+  ? 'http://47.106.104.209:8091/api/v1'
+  : ['127.0.0.1', 'localhost'].includes(location.hostname)
+    ? 'http://127.0.0.1:5173/api/v1'
+    : 'https://project-workbench-api-20261012.xixuebin.chatgpt.site/api/v1';
 const STATUS = { todo: '待办', progress: '进行中', done: '已完成' };
 const PRIORITY = { high: '高优先级', medium: '中优先级', low: '低优先级' };
 const COLORS = ['#e98468', '#749b84', '#7293bb', '#b99b72', '#9b88b0'];
