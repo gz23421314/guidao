@@ -7,6 +7,9 @@ COPY module/project/view/managemembers.html.php /var/www/zentaopms/module/projec
 COPY module/project/view/team.html.php /var/www/zentaopms/module/project/view/team.html.php
 COPY module/execution/lang/zh-cn.php /var/www/zentaopms/module/execution/lang/zh-cn.php
 
+# 删除安装和升级入口（安全要求）
+RUN rm -f /var/www/zentaopms/www/install.php /var/www/zentaopms/www/upgrade.php
+
 # 修复权限
 RUN chmod -R 777 /var/www/zentaopms/www/data && \
     chmod -R 777 /var/www/zentaopms/tmp && \
