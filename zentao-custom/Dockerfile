@@ -8,6 +8,11 @@ COPY module/project/view/team.html.php /var/www/zentaopms/module/project/view/te
 COPY module/execution/lang/zh-cn.php /var/www/zentaopms/module/execution/lang/zh-cn.php
 COPY module/user/view/login.html.php /var/www/zentaopms/module/user/view/login.html.php
 
+# story模块优化：默认不需要评审 + 创建时直接关联项目
+COPY module/story/config.php /var/www/zentaopms/module/story/config.php
+COPY module/story/control.php /var/www/zentaopms/module/story/control.php
+COPY module/story/view/create.html.php /var/www/zentaopms/module/story/view/create.html.php
+
 # 替换logo图片（禅道logo → 轨道logo）
 COPY assets/zt-logo.png /var/www/zentaopms/www/theme/default/images/main/zt-logo.png
 
