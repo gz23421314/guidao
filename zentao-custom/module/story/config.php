@@ -213,14 +213,4 @@ $config->story->datatable->fieldList['actions']['fixed']    = 'right';
 $config->story->datatable->fieldList['actions']['width']    = $app->tab == 'project' ? '220' : '200';
 $config->story->datatable->fieldList['actions']['required'] = 'yes';
 
-/* 隐藏需求详情页和列表页的"关联项目"按钮（CSS方式，不删功能） */
-$html =<<<EOF
-<style>
-/* 隐藏需求详情页操作栏中的关联项目按钮 */
-.btn-group a[href*="story-linkStory"],
-.btn-group a[href*="projectstory-linkStory"],
-.icon-link + span,
-a[href*="linkStory"]:not([href*="linkStory="]) { display: none !important; }
-</style>
-EOF
-$_SESSION['customCSS'] = isset($_SESSION['customCSS']) ? $_SESSION['customCSS'] . $html : $html;
+
