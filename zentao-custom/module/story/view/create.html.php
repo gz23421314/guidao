@@ -91,7 +91,7 @@
                 <div class="input-group-addon"><?php echo $lang->story->project;?></div>
                 <?php
                 $projectOptions = array('' => '') + (array)$projectPairs;
-                echo html::select('objectID', $projectOptions, $projectID, "class='form-control chosen'");
+                echo html::select('objectID', $projectOptions, $projectID, "class='form-control chosen' required");
                 ?>
               </div>
             </td>

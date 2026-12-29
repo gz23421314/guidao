@@ -99,6 +99,14 @@ class story extends control
             /* 如果表单选择了关联项目，用表单值覆盖URL参数 */
             if($this->post->objectID) $objectID = $this->post->objectID;
 
+            /* 后端校验：必须选择关联项目 */
+            if(!$objectID)
+            {
+                $response['result']  = 'fail';
+                $response['message'] = array('objectID' => sprintf($this->lang->error->notempty, $this->lang->story->project));
+                return $this->send($response);
+            }
+
             setcookie('lastStoryModule', (int)$this->post->module, $this->config->cookieLife, $this->config->webRoot, '', $this->config->cookieSecure, false);
             $storyResult = $this->story->create($objectID, $bugID, $from = isset($fromObjectIDKey) ? $fromObjectIDKey : '');
             if(!$storyResult or dao::isError())
@@ -416,6 +424,19 @@ class story extends control
 
         if(!empty($_POST))
         {
+            /* 后端校验：每行必须选择关联项目 */
+            $projects = $this->post->project;
+            if(is_array($projects))
+            {
+                foreach($projects as $rowID => $projectID)
+                {
+                    if(!$projectID && $this->post->title[$rowID])
+                    {
+                        die(js::alert($this->lang->story->project . '不能为空') . js::locate('back'));
+                    }
+                }
+            }
+
             $mails = $this->story->batchCreate($productID, $branch, $type);
             if(dao::isError()) die(js::error(dao::getError()));
 
@@ -569,6 +590,15 @@ class story extends control
         $this->view->branches         = $branches;
         /* When the user is product owner or add story in project or not set review, the default is not to review. */
         $this->view->needReview       = ($this->app->user->account == $product->PO || $executionID > 0 || $this->config->story->needReview == 0) ? 0 : 1;
+
+        /* 获取当前产品关联的项目列表，供批量创建表单选择关联项目 */
+        $this->view->projectPairs     = $this->dao->select('t2.id, t2.name')->from(TABLE_PROJECTSTORY)->alias('t1')
+            ->leftJoin(TABLE_PROJECT)->alias('t2')->on('t1.project = t2.id')
+            ->where('t1.product')->eq($productID)
+            ->andWhere('t2.type')->eq('project')
+            ->andWhere('t2.deleted')->eq(0)
+            ->andWhere('t2.status')->ne('done')
+            ->fetchPairs('id', 'name');
 
         $this->display();
     }
