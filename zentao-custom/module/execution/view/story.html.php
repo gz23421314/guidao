@@ -96,7 +96,6 @@
             echo '</div>';
         }
 
-        /* 关联需求按钮已注释——创建需求时已直接关联项目，无需单独关联
         if(commonModel::isTutorialMode())
         {
             $wizardParams = helper::safe64Encode("execution=$execution->id");
@@ -135,7 +134,6 @@
 
             echo '</div>';
         }
-        关联需求按钮注释结束 */
     }
     ?>
   </div>
@@ -167,11 +165,9 @@
     <div class="table-empty-tip">
       <p>
         <span class="text-muted"><?php echo $lang->story->noStory;?></span>
-        <?php /* 关联需求按钮已注释——创建需求时已直接关联项目
         <?php if(common::canModify('execution', $execution) and common::hasPriv('execution', 'linkStory')):?>
         <?php echo html::a($this->createLink('execution', 'linkStory', "execution=$execution->id"), "<i class='icon icon-link'></i> " . $lang->execution->linkStory, '', "class='btn btn-info'");?>
         <?php endif;?>
-        */ ?>
       </p>
     </div>
     <?php else:?>
