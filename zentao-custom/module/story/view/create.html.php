@@ -278,5 +278,38 @@
 <?php js::set('storyType', $type);?>
 <script>
 $(function(){parent.$('body.hide-modal-close').removeClass('hide-modal-close');})
+
+/* 切换产品时重新加载关联项目下拉框 */
+function loadProductProjects(productID)
+{
+    if(!productID) productID = $('#product').val();
+    $.get(createLink('product', 'ajaxGetProjects', 'productID=' + productID + '&branch=0&projectID=0'), function(data)
+    {
+        var $box = $('#projectIdBox');
+        if(data && $box.length)
+        {
+            /* ajaxGetProjects返回的select id=project，替换为objectID */
+            data = data.replace('id="project"', 'id="objectID"').replace("name='project'", "name='objectID'");
+            $box.find('select').remove();
+            $box.find('#objectID_chosen').remove();
+            $box.append(data);
+            $('#objectID').addClass('form-control chosen').attr('required', 'required').prop('name', 'objectID').chosen();
+        }
+    });
+}
+
+/* hook loadProduct：在原函数执行后额外加载项目列表 */
+$(function()
+{
+    if(typeof window._origLoadProduct === 'undefined' && typeof window.loadProduct === 'function')
+    {
+        window._origLoadProduct = window.loadProduct;
+        window.loadProduct = function(productID)
+        {
+            window._origLoadProduct(productID);
+            loadProductProjects(productID);
+        };
+    }
+});
 </script>
 <?php include '../../common/view/footer.html.php';?>
